@@ -1,57 +1,107 @@
 ---
- title: Flow Shop — Portfolio
- layout: null
+title: Random Joke Generator
+layout: null
 ---
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#07111f">
-  <meta name="description" content="Flow Shop — kurasi pilihan untuk hidup yang bergerak. Jelajahi koleksi pilihan kami.">
-  <title>Flow Shop — Curated for your flow</title>
+  <meta name="description" content="A tiny laugh on demand. Get a random joke from an external API.">
+  <title>Joke Break — Random Joke Generator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root{--ink:#07111f;--panel:#0d1b2b;--blue:#8ebeff;--bright:#4f9cff;--muted:#a6b4c6;--line:rgba(193,216,243,.14);--white:#f4f8ff;--serif:Georgia,serif}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--white);font-family:'DM Sans',sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 48px));margin:auto}.eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:700}.topbar{border-bottom:1px solid var(--line);font-size:.76rem;color:#c5d3e2;text-align:center;padding:9px 16px;letter-spacing:.06em}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-family:Manrope,sans-serif;font-weight:800;font-size:1.38rem;letter-spacing:-.07em}.brand span{color:var(--bright)}.navlinks{display:flex;gap:34px;color:#c3cedb;font-size:.88rem}.navlinks a:hover,.text-link:hover{color:var(--blue)}.nav-cta{border:1px solid rgba(142,190,255,.55);padding:11px 17px;border-radius:4px;font-size:.83rem}.hero{padding:80px 0 74px;display:grid;grid-template-columns:1fr .87fr;align-items:center;gap:62px;min-height:570px}.hero h1{font:500 clamp(3.4rem,7vw,6.15rem)/.98 var(--serif);letter-spacing:-.065em;margin:19px 0 23px}.hero h1 em{color:var(--blue);font-weight:400}.hero-copy{color:#b4c1d0;max-width:470px;font-size:1.02rem}.actions{display:flex;gap:13px;align-items:center;margin-top:32px}.button{background:var(--blue);color:#07111f;padding:14px 21px;border-radius:3px;font-weight:700;font-size:.88rem;transition:transform .2s,background .2s}.button:hover{transform:translateY(-2px);background:#b4d4ff}.text-link{padding:12px 8px;color:#d4dfeb;font-size:.88rem}.hero-visual{position:relative;min-height:410px}.hero-photo{position:absolute;inset:0 27px 26px 0;background:linear-gradient(180deg,rgba(8,18,31,.02),rgba(8,18,31,.2)),url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1100&q=85') center 43%/cover;border-radius:3px}.hero-note{position:absolute;right:0;bottom:0;background:#12243a;border:1px solid var(--line);padding:18px 22px;max-width:210px;box-shadow:0 18px 45px #03091480}.hero-note strong{display:block;font:500 1.12rem var(--serif);margin-bottom:5px}.hero-note span{font-size:.76rem;color:var(--muted)}.orb{position:absolute;width:110px;height:110px;border:1px solid rgba(142,190,255,.5);border-radius:50%;right:-30px;top:-30px;z-index:-1}.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:24px 0}.stat{padding:0 30px;border-right:1px solid var(--line)}.stat:first-child{padding-left:0}.stat:last-child{border:0}.stat strong{font:500 1.4rem var(--serif);display:block}.stat span{font-size:.76rem;color:var(--muted)}.section{padding:100px 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:34px;gap:24px}.section h2{font:500 clamp(2.2rem,4vw,3.55rem)/1.08 var(--serif);letter-spacing:-.045em;margin:11px 0 0}.section-sub{color:var(--muted);max-width:370px;font-size:.9rem}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{background:var(--panel);border:1px solid var(--line);overflow:hidden}.card-image{height:310px;background-size:cover;background-position:center;transition:transform .5s}.card:hover .card-image{transform:scale(1.035)}.card-image-wrap{overflow:hidden}.card-body{padding:20px 21px 22px}.card-meta{display:flex;justify-content:space-between;gap:10px;font-size:.72rem;color:var(--blue);letter-spacing:.1em;text-transform:uppercase}.card h3{font:500 1.45rem var(--serif);margin:10px 0 7px}.card p{font-size:.84rem;color:var(--muted);margin:0}.about{background:#0b1929;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.about-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}.about-art{height:390px;background:linear-gradient(180deg,transparent 55%,rgba(5,13,23,.4)),url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=85') center/cover;position:relative}.about-art:after{content:'FLOW / 01';position:absolute;bottom:19px;left:22px;font-size:.72rem;letter-spacing:.18em;color:white}.about-copy p{color:#b4c1d0;max-width:490px;font-size:.95rem}.about-copy h2{max-width:500px}.values{display:flex;gap:25px;margin-top:30px;flex-wrap:wrap}.value{border-top:1px solid var(--line);padding-top:12px;min-width:120px}.value strong{font-size:.81rem;display:block}.value span{color:var(--muted);font-size:.73rem}.contact{padding:94px 0;text-align:center}.contact h2{font:500 clamp(2.4rem,5vw,4.5rem)/1.05 var(--serif);letter-spacing:-.05em;max-width:730px;margin:17px auto}.contact p{color:var(--muted);margin:0 auto 27px}.footer{border-top:1px solid var(--line);padding:24px 0;color:#9aaabc;font-size:.77rem}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-links{display:flex;gap:22px}.footer a:hover{color:var(--blue)}
-    @media(max-width:760px){.wrap{width:min(100% - 36px,560px)}.nav{height:70px}.navlinks{display:none}.nav-cta{padding:9px 12px}.hero{grid-template-columns:1fr;gap:38px;padding:64px 0 50px;min-height:0}.hero h1{font-size:clamp(3.55rem,15vw,5.3rem)}.hero-visual{min-height:340px}.hero-photo{inset:0 20px 20px 0}.orb{right:-8px}.stats{padding:19px 0}.stat{padding:0 13px}.stat strong{font-size:1.18rem}.stat span{font-size:.68rem}.section{padding:72px 0}.section-head{display:block}.section-sub{margin-top:14px}.grid{grid-template-columns:1fr;gap:16px}.card-image{height:340px}.about-layout{grid-template-columns:1fr;gap:34px}.about-art{height:300px}.contact{padding:75px 0}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{gap:17px}}
-    @media(min-width:761px) and (max-width:980px){.hero{gap:35px}.hero-visual{min-height:350px}.card-image{height:250px}.about-layout{gap:40px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+    :root{color-scheme:dark;--bg:#07111f;--panel:#0d1b2b;--blue:#8ebeff;--bright:#4f9cff;--muted:#a6b4c6;--line:rgba(193,216,243,.14);--white:#f4f8ff}
+    *{box-sizing:border-box}html{min-height:100%;font-family:'DM Sans',sans-serif}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;color:var(--white);background:radial-gradient(ellipse at 50% 20%,#112c4a 0%,var(--bg) 62%)}button{font:inherit}.shell{width:min(100%,760px)}.topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;color:#c4d2e2;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}.brand{font-family:Manrope,sans-serif;font-weight:800;font-size:1.04rem;letter-spacing:-.04em;color:var(--white)}.brand span{color:var(--blue)}.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.75rem;letter-spacing:.04em}.dot{width:7px;height:7px;background:#67d8a4;border-radius:50%;box-shadow:0 0 12px #67d8a488}.card{position:relative;overflow:hidden;padding:clamp(28px,7vw,68px);border:1px solid var(--line);border-radius:8px;background:linear-gradient(145deg,rgba(17,38,61,.96),rgba(9,22,37,.98));box-shadow:0 26px 90px #02071180}.card:before{content:'“';position:absolute;top:-44px;right:26px;font-family:Georgia,serif;font-size:16rem;line-height:1;color:#8ebeff0c;pointer-events:none}.label{position:relative;color:var(--blue);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700}.title{position:relative;margin:15px 0 0;font:700 clamp(2.5rem,8vw,5.1rem)/1.02 Manrope,sans-serif;letter-spacing:-.075em}.title span{color:var(--blue)}.divider{height:1px;background:var(--line);margin:30px 0}.joke-area{position:relative;min-height:150px;display:flex;flex-direction:column;justify-content:center}.joke-text{font:500 clamp(1.35rem,3.8vw,2rem)/1.45 Georgia,serif;letter-spacing:-.02em;margin:0;max-width:590px}.punchline{margin:16px 0 0;color:var(--blue);font:500 clamp(1.15rem,3.2vw,1.55rem)/1.5 Georgia,serif;animation:appear .35s ease both}.placeholder{color:var(--muted);font-size:.95rem;line-height:1.7}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.button{display:inline-flex;justify-content:center;align-items:center;gap:10px;min-height:50px;padding:0 20px;border:1px solid transparent;border-radius:4px;background:var(--blue);color:#07111f;font-weight:700;cursor:pointer;transition:transform .18s,background .18s,opacity .18s}.button:hover:not(:disabled){transform:translateY(-2px);background:#b4d4ff}.button:focus-visible{outline:3px solid #fff;outline-offset:3px}.button:disabled{opacity:.65;cursor:wait}.button.secondary{border-color:var(--line);background:transparent;color:var(--white)}.button.secondary:hover:not(:disabled){background:#ffffff0b}.spinner{width:15px;height:15px;border:2px solid #07111f55;border-top-color:#07111f;border-radius:50%;animation:spin .7s linear infinite}.foot{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:19px;color:#91a2b7;font-size:.76rem}.foot a{color:#c9d8e9;text-decoration:none}.foot a:hover{color:var(--blue)}.error{color:#ffb6b6;font-size:.88rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@keyframes spin{to{transform:rotate(360deg)}}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}@media(max-width:520px){body{padding:18px}.topline{margin-bottom:17px}.card{padding:29px 23px}.divider{margin:23px 0}.joke-area{min-height:175px}.actions{display:grid}.button{width:100%}.foot{align-items:flex-start;flex-direction:column}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
-  <div class="topbar">PILIHAN BARU, CERITA BARU — TEMUKAN FLOW-MU</div>
-  <header class="wrap nav">
-    <a class="brand" href="#home" aria-label="Flow Shop, halaman utama">flow<span>.</span>shop</a>
-    <nav class="navlinks" aria-label="Navigasi utama"><a href="#koleksi">Koleksi</a><a href="#tentang">Tentang</a><a href="#kontak">Kontak</a></nav>
-    <a class="nav-cta" href="#koleksi">Jelajahi pilihan ↗</a>
-  </header>
-  <main>
-    <section class="wrap hero" id="home">
-      <div>
-        <div class="eyebrow">Curated for your flow · Est. 2024</div>
-        <h1>Temukan<br>ritmemu.<br><em>Jalani gayamu.</em></h1>
-        <p class="hero-copy">Flow Shop mengkurasi benda-benda pilihan untuk menemani hari-hari yang bergerak. Desain penuh perhatian, kualitas yang terasa, dan gaya yang selalu jadi milikmu.</p>
-        <div class="actions"><a class="button" href="#koleksi">Lihat koleksi <span aria-hidden="true">↗</span></a><a class="text-link" href="#tentang">Cerita kami</a></div>
+  <main class="shell">
+    <div class="topline"><a class="brand" href="#" aria-label="Joke Break home">joke<span>.</span>break</a><div class="status"><span class="dot" aria-hidden="true"></span> Powered by Official Joke API</div></div>
+    <section class="card" aria-labelledby="page-title">
+      <div class="label">A little joy, on demand</div>
+      <h1 class="title" id="page-title">Take a <span>joke</span><br>break.</h1>
+      <div class="divider"></div>
+      <div class="joke-area" aria-live="polite" aria-atomic="true">
+        <p class="placeholder" id="message">Need a laugh? Grab a fresh joke and brighten up your day.</p>
+        <p class="joke-text" id="setup" hidden></p>
+        <p class="punchline" id="punchline" hidden></p>
       </div>
-      <div class="hero-visual" aria-label="Koleksi gaya pilihan Flow Shop"><div class="orb"></div><div class="hero-photo"></div><div class="hero-note"><strong>Less, but better.</strong><span>Kurasi kecil. Kesan yang tinggal lama.</span></div></div>
-      <div class="stats"><div class="stat"><strong>01 — 03</strong><span>Koleksi pilihan</span></div><div class="stat"><strong>100%</strong><span>Dikurasi dengan hati</span></div><div class="stat"><strong>Everyday</strong><span>Dirancang untuk dipakai</span></div></div>
-    </section>
-    <section class="section" id="koleksi">
-      <div class="wrap">
-        <div class="section-head"><div><div class="eyebrow">Pilihan Flow Shop</div><h2>Temukan hal<br>yang terasa pas.</h2></div><p class="section-sub">Koleksi yang dibuat untuk menemani keseharianmu—sederhana, berguna, dan punya karakter.</p></div>
-        <div class="grid">
-          <article class="card"><div class="card-image-wrap"><div class="card-image" role="img" aria-label="Pakaian pilihan bernuansa netral" style="background-image:url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85')"></div></div><div class="card-body"><div class="card-meta"><span>01 / Wear</span><span>Everyday edit</span></div><h3>Ruang untuk bergerak.</h3><p>Potongan nyaman dan esensial yang membuat gaya sehari-hari terasa lebih personal.</p></div></article>
-          <article class="card"><div class="card-image-wrap"><div class="card-image" role="img" aria-label="Tas dan aksesori pilihan" style="background-image:url('https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85')"></div></div><div class="card-body"><div class="card-meta"><span>02 / Carry</span><span>Made to go</span></div><h3>Teman di setiap langkah.</h3><p>Aksesori terpilih dengan fungsi yang dipikirkan matang dan desain yang tahan waktu.</p></div></article>
-          <article class="card"><div class="card-image-wrap"><div class="card-image" role="img" aria-label="Objek dan dekorasi untuk ruang pribadi" style="background-image:url('https://images.unsplash.com/photo-1490312278390-ab64016e0aa9?auto=format&fit=crop&w=900&q=85')"></div></div><div class="card-body"><div class="card-meta"><span>03 / Living</span><span>Feel at home</span></div><h3>Ruang yang bercerita.</h3><p>Benda-benda kecil yang membawa lebih banyak rasa, kehangatan, dan arti ke dalam ruangmu.</p></div></article>
-        </div>
+      <div class="actions">
+        <button class="button" id="joke-button" type="button"><span id="button-icon" aria-hidden="true">✦</span><span id="button-label">Get a random joke</span></button>
+        <button class="button secondary" id="reveal-button" type="button" hidden>Reveal punchline <span aria-hidden="true">↓</span></button>
       </div>
     </section>
-    <section class="section about" id="tentang"><div class="wrap about-layout"><div class="about-art" role="img" aria-label="Suasana toko Flow Shop"></div><div class="about-copy"><div class="eyebrow">Tentang Flow Shop</div><h2>Belanja dengan lebih sadar. Hidup dengan lebih ringan.</h2><p>Kami percaya hal yang tepat tidak harus berlebihan. Flow Shop lahir dari kecintaan pada desain yang jujur, barang yang berguna, dan pilihan yang terasa dekat dengan hidup sehari-hari.</p><p>Setiap koleksi kami pilih satu per satu—bukan untuk mengejar tren, tapi untuk menemukan hal-hal yang benar-benar ingin kamu simpan dan gunakan.</p><div class="values"><div class="value"><strong>Pilihan penuh arti</strong><span>Dikurasi dengan cermat</span></div><div class="value"><strong>Gaya tanpa ribet</strong><span>Dibuat untuk keseharian</span></div><div class="value"><strong>Selalu personal</strong><span>Ikuti flow-mu sendiri</span></div></div></div></div></section>
-    <section class="contact" id="kontak"><div class="wrap"><div class="eyebrow">Mari terhubung</div><h2>Temukan pilihan yang bergerak bersamamu.</h2><p>Punya pertanyaan atau ingin tahu lebih banyak tentang koleksi kami?</p><a class="button" href="mailto:hello@flowshop.id">Sapa kami <span aria-hidden="true">↗</span></a></div></section>
+    <footer class="foot"><span>Consider this your regularly scheduled laugh.</span><a href="https://official-joke-api.appspot.com/" target="_blank" rel="noopener noreferrer">About the API ↗</a></footer>
   </main>
-  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#home">flow<span>.</span>shop</a><span>© 2026 Flow Shop. Dibuat dengan perhatian.</span><div class="footer-links"><a href="#koleksi">Koleksi</a><a href="#tentang">Tentang</a><a href="mailto:hello@flowshop.id">Email</a></div></div></footer>
+  <script>
+    (() => {
+      const jokeButton = document.querySelector('#joke-button');
+      const buttonIcon = document.querySelector('#button-icon');
+      const buttonLabel = document.querySelector('#button-label');
+      const revealButton = document.querySelector('#reveal-button');
+      const message = document.querySelector('#message');
+      const setup = document.querySelector('#setup');
+      const punchline = document.querySelector('#punchline');
+      let currentJoke = null;
+
+      function showMessage(text, isError = false) {
+        message.hidden = false;
+        message.textContent = text;
+        message.className = isError ? 'error' : 'placeholder';
+        setup.hidden = true;
+        punchline.hidden = true;
+        revealButton.hidden = true;
+      }
+
+      async function getJoke() {
+        jokeButton.disabled = true;
+        buttonIcon.innerHTML = '<span class="spinner" aria-hidden="true"></span>';
+        buttonLabel.textContent = 'Finding a joke…';
+        revealButton.hidden = true;
+        showMessage('One moment, finding something funny…');
+        try {
+          const response = await fetch('https://official-joke-api.appspot.com/random_joke', {
+            headers: { Accept: 'application/json' },
+            signal: AbortSignal.timeout(10000)
+          });
+          if (!response.ok) throw new Error('The joke service is unavailable right now.');
+          const joke = await response.json();
+          if (!joke || typeof joke.setup !== 'string' || typeof joke.punchline !== 'string') {
+            throw new Error('The service sent an unexpected response. Please try again.');
+          }
+          currentJoke = joke;
+          message.hidden = true;
+          setup.textContent = joke.setup;
+          setup.hidden = false;
+          punchline.textContent = joke.punchline;
+          punchline.hidden = true;
+          revealButton.hidden = false;
+          revealButton.focus();
+        } catch (error) {
+          const detail = error.name === 'TimeoutError'
+            ? 'That took too long. Check your connection and try again.'
+            : (error instanceof TypeError
+              ? 'Could not reach the joke service. Check your connection and try again.'
+              : error.message);
+          showMessage(detail, true);
+        } finally {
+          jokeButton.disabled = false;
+          buttonIcon.textContent = '✦';
+          buttonLabel.textContent = 'Get another joke';
+        }
+      }
+
+      jokeButton.addEventListener('click', getJoke);
+      revealButton.addEventListener('click', () => {
+        if (!currentJoke) return;
+        punchline.hidden = false;
+        revealButton.hidden = true;
+      });
+    })();
+  </script>
 </body>
 </html>
